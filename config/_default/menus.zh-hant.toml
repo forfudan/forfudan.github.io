@@ -1,0 +1,20 @@
+[[main]]
+  name = "作品"
+  pageRef = "/work"
+  weight = 10
+
+[[main]]
+  name = "論文"
+  pageRef = "/papers"
+  weight = 20
+
+[[main]]
+  name = "文章"
+  pageRef = "/posts"
+  weight = 30
+
+[[main]]
+  name = "簡歷"
+  pageRef = "/cv"
+  weight = 40
+

@@ -1,0 +1,6 @@
+<ul class="entries">
+  {{ range . }}
+    <li><a href="{{ .RelPermalink }}"><b lang="{{ .Params.lang }}">{{ .Title }}</b> <i>{{ partial "functions/language-name.html" .Params.lang }} · {{ .Date.Year }}</i>
+      {{- with .Description }}<span>{{ . }}</span>{{ end }}</a></li>
+  {{ end }}
+</ul>

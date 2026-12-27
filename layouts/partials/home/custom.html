@@ -1,0 +1,47 @@
+{{/* The homepage: a full-screen photo header above three lists. The text-only view uses the
+  same markup and is laid out in custom.css. */}}
+{{ $lake := resources.Get "img/lake.jpg" }}
+{{ $portrait := (resources.Get "img/portrait.jpg").Fill "264x264 webp q85" }}
+{{ $work := site.GetPage "/work" }}
+{{ $papers := site.GetPage "/papers" }}
+{{ $writing := site.GetPage "/posts" }}
+<div class="home">
+  <section class="hero">
+    <img class="hero-photo nozoom" alt="" fetchpriority="high" sizes="100vw"
+      src="{{ ($lake.Resize "1600x webp q80").RelPermalink }}"
+      srcset="{{ range $i, $w := slice 960 1600 2240 2880 }}{{ if $i }}, {{ end }}{{ ($lake.Resize (printf "%dx webp q80" $w)).RelPermalink }} {{ $w }}w{{ end }}">
+    <div class="intro">
+      <img class="portrait nozoom" src="{{ $portrait.RelPermalink }}" width="132" height="132" alt="{{ i18n "view.portrait" }}">
+      <h1>{{ site.Title }}</h1>
+      <p class="role">{{ .Params.role }}</p>
+      <div class="bio">{{ .Content }}</div>
+      <p class="contact">
+        {{ range site.Params.contact }}<a href="{{ .url }}" rel="me">{{ .name }}</a>{{ end }}
+      </p>
+    </div>
+  </section>
+  <div class="lists">
+    <section>
+      <h2><a href="{{ $work.RelPermalink }}">{{ $work.Title }}</a></h2>
+      {{ partial "lists/work.html" $work }}
+    </section>
+    <section>
+      <h2><a href="{{ $papers.RelPermalink }}">{{ $papers.Title }}</a></h2>
+      {{ partial "lists/papers.html" (where hugo.Data.papers ".journal" "!=" nil) }}
+    </section>
+    <section>
+      <h2><a href="{{ $writing.RelPermalink }}">{{ $writing.Title }}</a></h2>
+      <div>
+        {{ partial "lists/posts.html" (first 6 (partial "functions/posts.html" .)) }}
+        <p class="more"><a href="{{ $writing.RelPermalink }}">{{ i18n "view.all_writing" }}</a></p>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+  document.getElementById("view-switch").addEventListener("click", () => {
+    const plain = document.documentElement.classList.toggle("plain")
+    try { localStorage.setItem("view", plain ? "plain" : "photo") } catch {}
+    scrollTo(0, 0)
+  })
+</script>

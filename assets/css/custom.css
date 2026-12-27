@@ -1,0 +1,133 @@
+/* Fonts: Latin letters are served from this site, Chinese uses the reader's own fonts.
+   The mainland fonts come first because they carry the mainland forms of the
+   traditional characters as well. */
+@font-face { font-family: Figtree; src: url(/fonts/figtree-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap }
+@font-face { font-family: "Source Serif 4"; src: url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2"); font-weight: 200 900; font-display: swap }
+@font-face { font-family: "Source Serif 4"; src: url(/fonts/source-serif-4-latin-wght-italic.woff2) format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap }
+
+:root {
+  --sans: Figtree, "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  --serif: "Source Serif 4", "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+  --page: rgb(var(--color-neutral));
+  --ink: rgb(var(--color-neutral-900));
+  --soft: rgb(var(--color-neutral-500));
+  --rule: rgb(var(--color-neutral-200));
+}
+:root.dark { --page: rgb(var(--color-neutral-800)); --ink: #e9eef5; --soft: rgb(var(--color-neutral-400)); --rule: #28323f }
+/* The text-only view: paper grey instead of white, on every page. */
+:root.plain { --color-neutral: 241, 241, 244; --color-neutral-900: 38, 38, 43; --color-neutral-500: 98, 98, 108; --rule: #c4c4cc }
+:root.plain.dark { --color-neutral-800: 28, 28, 32; --ink: #e2e2e6; --rule: #45454d }
+
+/* The theme paints the body, which is one screen high and narrower than the window. Paint the
+   whole page instead, so that no edge shows when a browser or extension colours the page itself. */
+html { background: var(--page) }
+html body.bg-neutral.bg-neutral { height: auto; min-height: 100vh; background: none }
+
+body, .prose { font-family: var(--serif) }
+h1, h2, h3, h4, .site-nav { font-family: var(--sans) }
+.prose { font-size: 18px; line-height: 1.75 }
+.prose :lang(zh), .prose:lang(zh) { line-height: 1.9 }
+/* Without this, text marked as traditional gets Taiwan's character forms and centred commas. */
+:lang(zh-Hant) { font-feature-settings: "locl" 0 }
+/* Some older posts use first-level headings inside the text; keep them below the title. */
+.article-content h1 { font-size: 1.6em }
+.article-content h2 { font-size: 1.35em }
+.article-content h3 { font-size: 1.15em }
+.article-content :is(h1, h2, h3) { margin: 1.6em 0 .7em; line-height: 1.35 }
+.article-content { overflow-wrap: anywhere }
+.article-content pre { overflow-x: auto }
+.article-content a, .page .prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+.subtitle { margin-top: .4em; color: var(--soft) }
+
+/* Menu */
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; padding-block: 20px; font-size: 17px; font-weight: 600 }
+.site-nav a:hover, .entries a:hover b, .contact a:hover, .home h2 a:hover, .more a:hover { text-decoration: underline; text-underline-offset: .2em }
+.site-nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em }
+.site-name { margin-right: auto }
+.site-name b { font-weight: 800 }
+.site-name small, .when-plain, .plain .when-photo { display: none }
+.plain .when-plain { display: inline }
+.site-tools { display: inline-flex; gap: 14px }
+.site-tools button { padding: 4px }
+#view-switch { border: 1px solid; border-radius: 99px; padding: 1px 14px }
+.site-nav :focus-visible, .home :focus-visible { outline: 3px solid #6ea0ff; outline-offset: 3px }
+
+/* Lists of work, papers and posts */
+.entries { list-style: none; margin: 0; padding: 0 }
+.entries li { padding: 9px 0 }
+.entries a { display: grid; grid-template-columns: 1fr auto; gap: 0 24px; align-items: baseline }
+.entries b { font-size: 19px; font-weight: 600 }
+.entries i { font-style: normal; font-size: 16px; color: var(--soft) }
+.entries span { display: block; grid-column: 1 / -1; font-size: 16.5px; line-height: 1.55; color: var(--soft) }
+.page { max-width: 760px; padding-block: 28px 56px }
+.page h1 { margin-bottom: 14px; font-size: 40px; font-weight: 800; line-height: 1.2 }
+.page .lead { max-width: none; margin-bottom: 20px }
+.more { margin-top: 10px; font-weight: 600 }
+
+/* Homepage with the photo */
+body:has(.home) { max-width: none; padding: 0 }
+body:has(.home) > #the-top { top: 0 }
+body:has(.home) > header { position: absolute; z-index: 10; inset: 0 0 auto; padding-inline: 40px; color: #fff }
+.hero { position: relative; display: grid; place-items: center; min-height: min(92svh, 780px); padding: 110px 24px 64px; color: #fff; font-family: var(--sans); text-align: center }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72% }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0a1220b3, #0a122073 40%, #0a1220d9) }
+.intro { position: relative; z-index: 1; max-width: 760px }
+.portrait { width: 132px; height: 132px; margin: 0 auto 20px; border: 3px solid #ffffffd0; border-radius: 50% }
+.intro h1 { font-size: 56px; font-weight: 800; line-height: 1.08 }
+.role { margin: 12px 0 18px; font-size: 19px; font-weight: 600 }
+.bio { font-size: 18px; line-height: 1.65; text-wrap: pretty }
+.contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 22px; font-size: 17px; font-weight: 600 }
+.lists { max-width: 1120px; margin: auto; padding: 20px 32px 40px }
+.lists section { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px 56px; padding-block: 40px }
+.lists section + section { border-top: 1px solid var(--rule) }
+.lists h2 { font-size: 25px; font-weight: 800; line-height: 1.4 }
+body:has(.home) footer { width: 100%; max-width: 1120px; margin: auto; padding-inline: 32px }
+
+@media (max-width: 760px) {
+  .site-nav { gap: 6px 18px; font-size: 16px }
+  /* First row: name and buttons. Second row: links. */
+  .site-name { order: -3; flex: 1 }
+  .site-tools, #view-switch { order: -2 }
+  .site-nav::before { content: ""; order: -1; flex-basis: 100% }
+  body:has(.home) > header { padding-inline: 20px }
+  .hero { padding: 150px 20px 48px }
+  .intro h1 { font-size: 42px }
+  .bio { font-size: 17px }
+  .lists { padding: 8px 20px 28px }
+  .lists section { grid-template-columns: minmax(0, 1fr); padding-block: 28px }
+  body:has(.home) footer { padding-inline: 20px }
+}
+
+/* Homepage in the text-only view: the text on the left, the menu in a column on the right */
+.plain body:has(.home) { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 0 96px; align-content: start; max-width: 1040px; height: auto; min-height: 100vh; padding: 72px 40px 0 }
+.plain body:has(.home) > header { position: sticky; top: 72px; grid-area: 1 / 2; align-self: start; padding: 0; color: inherit }
+.plain body:has(.home) > .relative { grid-area: 1 / 1 }
+.plain body:has(.home) .site-nav { display: grid; justify-items: start; gap: 8px; padding: 0; font: 400 18px/1.6 var(--serif) }
+.plain body:has(.home) .site-name { margin-bottom: 24px }
+.plain body:has(.home) .site-name b { display: block; font-size: 44px; font-weight: 400; line-height: 1.15 }
+.plain body:has(.home) .site-name small { display: block; font-size: 18px; color: var(--soft) }
+.plain .hero { display: block; min-height: 0; padding: 0; color: inherit; font-family: var(--serif); text-align: start }
+.plain .hero-photo, .plain .hero::after, .plain .portrait { display: none }
+.plain .intro { display: flex; flex-direction: column; max-width: none }
+.plain .intro h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.plain .bio { order: 1; font-size: 20px }
+.plain .role { order: 2; margin: 12px 0 0; font-size: 18px; font-weight: 400; color: var(--soft) }
+.plain .contact { order: 3; justify-content: flex-start; margin-top: 10px; font-size: 17px; font-weight: 400; color: var(--soft) }
+.plain .lists { max-width: none; padding: 0 }
+.plain .lists section { display: block; border: 0; padding-block: 36px 0 }
+.plain .lists h2 { margin-bottom: 6px; font: 600 21px/1.4 var(--serif) }
+.plain .lists h2::before { content: ""; display: block; width: 34px; margin-bottom: 18px; border-top: 1px solid var(--rule) }
+.plain .home .entries li { padding: 7px 0 }
+.plain .home .entries a { display: block }
+.plain .home .entries b { font-size: 18px; font-weight: 400 }
+.plain .home .entries i { margin-left: 10px }
+.plain .more { font-weight: 400 }
+.plain body:has(.home) footer { max-width: none; padding-inline: 0 }
+
+@media (max-width: 760px) {
+  .plain body:has(.home) { display: block; padding: 28px 22px 0 }
+  .plain body:has(.home) > header { position: static; margin-bottom: 26px }
+  .plain body:has(.home) .site-nav { display: flex; gap: 6px 18px }
+  .plain body:has(.home) .site-name { margin-bottom: 6px }
+  .plain body:has(.home) .site-name b { font-size: 28px; white-space: nowrap }
+}

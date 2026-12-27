@@ -1,0 +1,32 @@
+{{/* Replaces the theme's header: one short menu, always visible, no pop-up on phones.
+  On the homepage the text-only view turns it into a side column (see custom.css). */}}
+{{ $page := . }}
+{{/* Posts exist in one language, so their language links lead to the list of posts. */}}
+{{ $languages := cond .IsTranslated .Translations .CurrentSection.Translations }}
+<nav class="site-nav" aria-label="{{ i18n "nav.main_menu" }}">
+  <a class="site-name" href="{{ site.Home.RelPermalink }}">
+    <b>{{ site.Title }}</b>
+    <small lang="{{ cond (eq site.Language.Name "en") "zh-Hant" "en" }}">{{ site.Params.otherName }}</small>
+  </a>
+  {{ range site.Menus.main }}
+    <a href="{{ .URL }}" {{ if $page.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
+  {{ end }}
+  {{ range $languages }}
+    <a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Params.displayName }}</a>
+  {{ end }}
+  {{ if .IsHome }}
+    <button id="view-switch" type="button">
+      <span class="when-photo">{{ i18n "view.text_only" }}</span>
+      <span class="when-plain">{{ i18n "view.with_photo" }}</span>
+    </button>
+  {{ end }}
+  <span class="site-tools">
+    <button id="appearance-switcher" type="button" aria-label="{{ i18n "footer.dark_appearance" }}" title="{{ i18n "footer.dark_appearance" }}">
+      <span class="dark:hidden">{{ partial "icon.html" "moon" }}</span>
+      <span class="hidden dark:flex">{{ partial "icon.html" "sun" }}</span>
+    </button>
+    <button id="search-button" type="button" aria-label="{{ i18n "search.open_button_title" }}" title="{{ i18n "search.open_button_title" }}">
+      {{ partial "icon.html" "search" }}
+    </button>
+  </span>
+</nav>

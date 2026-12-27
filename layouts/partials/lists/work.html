@@ -1,0 +1,5 @@
+<ul class="entries">
+  {{ range .Params.items }}
+    <li><a href="{{ .url }}"><b>{{ .name }}</b> <i>{{ .kind }}</i><span>{{ .text }}</span></a></li>
+  {{ end }}
+</ul>

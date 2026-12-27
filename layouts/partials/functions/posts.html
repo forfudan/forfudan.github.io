@@ -1,0 +1,2 @@
+{{/* Posts are kept once, in the default language's site, whatever language they are written in. */}}
+{{ return (where hugo.Sites.Default.RegularPages "Section" "posts").ByDate.Reverse }}

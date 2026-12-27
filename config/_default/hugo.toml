@@ -1,0 +1,27 @@
+baseURL = "https://zhuyuhao.com/"
+defaultContentLanguage = "en"
+disablePathToLower = true
+enableRobotsTXT = true
+hasCJKLanguage = true
+summaryLength = 0
+
+[pagination]
+  pagerSize = 100
+
+[taxonomies]
+  tag = "tags"
+
+# Keeps the addresses that the posts had before the move to Hugo.
+[permalinks]
+  posts = "/:year/:month/:day/:slugorcontentbasename/"
+
+[frontmatter]
+  date = [":filename", "date"]
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# Keeps the old feed address, /feed.xml.
+[outputFormats.RSS]
+  mediaType = "application/rss+xml"
+  baseName = "feed"

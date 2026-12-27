@@ -1,0 +1,9 @@
+view:
+  text_only: "Text only"
+  with_photo: "With photo"
+  all_writing: "All writing"
+  portrait: "Portrait of Yuhao Zhu"
+paper:
+  with: "With "
+  working: "Working paper"
+  thesis: "PhD dissertation, Erasmus University Rotterdam"

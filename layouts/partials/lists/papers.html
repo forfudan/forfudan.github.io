@@ -1,0 +1,12 @@
+<ul class="entries">
+  {{ range . }}
+    <li>
+      <a href="{{ .url }}" lang="en"><b>{{ .title }}</b> <i>{{ .year }}</i></a>
+      <span>
+        {{- with .journal }}<cite lang="en">{{ . }}</cite>{{ end }}{{ with .volume }} {{ . }}{{ end }}
+        {{- with .kind }}{{ i18n (printf "paper.%s" .) }}{{ end -}}
+      </span>
+      {{ with .with }}<span>{{ i18n "paper.with" }}{{ . }}</span>{{ end }}
+    </li>
+  {{ end }}
+</ul>

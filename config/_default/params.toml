@@ -1,0 +1,53 @@
+# Theme options: https://blowfish.page/docs/configuration/
+colorScheme = "lake"
+defaultAppearance = "light"
+autoSwitchAppearance = true
+enableSearch = true
+enableCodeCopy = true
+defaultSocialImage = "img/lake.jpg"
+fingerprintAlgorithm = "sha256"
+
+[header]
+  layout = "basic"
+
+[footer]
+  showMenu = false
+  showCopyright = true
+  showThemeAttribution = false
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "custom"
+  showRecent = false
+
+[article]
+  showDate = true
+  showAuthor = false
+  showReadingTime = false
+  showWordCount = false
+  showPagination = true
+  showHeadingAnchors = true
+  showTableOfContents = false
+  showTaxonomies = true
+  showTags = true
+  externalLinkForceNewTab = false
+
+[seo]
+  metaDescriptionOrder = ["description", "summary", "site"]
+
+[sitemap]
+  excludedKinds = ["taxonomy", "term"]
+
+[[contact]]
+  name = "GitHub"
+  url = "https://github.com/forFudan"
+[[contact]]
+  name = "LinkedIn"
+  url = "https://www.linkedin.com/in/zhuyuhao1991"
+[[contact]]
+  name = "知乎"
+  url = "https://www.zhihu.com/people/zhuyuhao"
+[[contact]]
+  name = "dr.yuhao.zhu@outlook.com"
+  url = "mailto:dr.yuhao.zhu@outlook.com"

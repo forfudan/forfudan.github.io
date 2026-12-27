@@ -1,0 +1,13 @@
+locale = "en"
+label = "English"
+weight = 1
+title = "Yuhao Zhu"
+
+[params]
+  displayName = "English"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "2 January 2006"
+  otherName = "朱宇浩"
+  description = "Yuhao Zhu: credit risk model validator, finance researcher, and author of a Mojo book and a Chinese input method."
+  copyright = "© { year } Yuhao Zhu"

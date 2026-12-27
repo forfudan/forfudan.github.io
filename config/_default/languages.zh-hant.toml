@@ -1,0 +1,13 @@
+locale = "zh-Hant"
+label = "繁體"
+weight = 2
+title = "朱宇浩"
+
+[params]
+  displayName = "繁體"
+  isoCode = "zh-Hant"
+  rtl = false
+  dateFormat = "2006年1月2日"
+  otherName = "Yuhao Zhu"
+  description = "朱宇浩的個人網站：信用風險模型驗證、金融學研究、Mojo 教程和宇浩輸入法。"
+  copyright = "© { year } 朱宇浩"
