@@ -33,7 +33,7 @@ jobs:
       - name: Generate the simplified Chinese pages
         run: |
           pip install --only-binary=:all: opencc==1.4.2
-          scripts/make_hans.py
+          python scripts/make_hans.py
       - name: Build
         run: hugo --gc --minify
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
