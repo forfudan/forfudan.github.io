@@ -2,6 +2,7 @@
   <article class="page">
     <h1>{{ .Title }}</h1>
     <div class="prose dark:prose-invert lead">{{ .Content }}</div>
+    {{ partial "lists/tags.html" . }}
     {{ partial "lists/posts.html" (partial "functions/posts.html" .) }}
   </article>
 {{ end }}

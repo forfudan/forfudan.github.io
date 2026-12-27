@@ -2,6 +2,8 @@ locale = "zh-Hans"
 label = "简体"
 weight = 3
 title = "朱宇浩"
+# Posts and their tags are kept once, in the English site.
+disableKinds = ["taxonomy", "term"]
 
 [params]
   displayName = "简体"

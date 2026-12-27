@@ -1,0 +1,6 @@
+{{/* Like the posts, the tags are kept in the default language's site. */}}
+<ul class="tags" aria-label="{{ i18n "tags" }}">
+  {{ range hugo.Sites.Default.Taxonomies.tags.ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <small>{{ .Count }}</small></li>
+  {{ end }}
+</ul>

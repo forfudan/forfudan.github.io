@@ -63,6 +63,8 @@ h1, h2, h3, h4, .site-nav { font-family: var(--sans) }
 .page h1 { margin-bottom: 14px; font-size: 40px; font-weight: 800; line-height: 1.2 }
 .page .lead { max-width: none; margin-bottom: 20px }
 .more { margin-top: 10px; font-weight: 600 }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 16px }
+.tags small { font-size: 14px; color: var(--soft) }
 
 /* Homepage with the photo */
 body:has(.home) { max-width: none; padding: 0 }

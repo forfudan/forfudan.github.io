@@ -1,8 +1,11 @@
 {{/* Replaces the theme's header: one short menu, always visible, no pop-up on phones.
   On the homepage the text-only view turns it into a side column (see custom.css). */}}
 {{ $page := . }}
-{{/* Posts exist in one language, so their language links lead to the list of posts. */}}
-{{ $languages := cond .IsTranslated .Translations .CurrentSection.Translations }}
+{{/* Posts and tags exist once, so their language links lead to the list of posts. */}}
+{{ $languages := .Translations }}
+{{ if or (eq .Section "posts") (in (slice "taxonomy" "term") .Kind) }}
+  {{ with site.GetPage "/posts" }}{{ $languages = .Translations }}{{ end }}
+{{ end }}
 <nav class="site-nav" aria-label="{{ i18n "nav.main_menu" }}">
   <a class="site-name" href="{{ site.Home.RelPermalink }}">
     <b>{{ site.Title }}</b>
